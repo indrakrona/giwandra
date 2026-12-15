@@ -68,7 +68,7 @@ class SeoController extends Controller
             if ($c->isPlaceholder()) {
                 continue;
             }
-            $out .= "- [{$c->name}](".route('portfolio.show', $c->slug)."): {$c->sector}. {$c->summary}\n";
+            $out .= "- [{$c->name}](".route('portfolio.show', $c->slug)."): {$c->sector}. {$c->summary}".($c->legal_name ? " Legal entity: {$c->legal_name}." : '')."\n";
         }
         $out .= "\n## Insights\n\n";
         foreach (Post::published()->get() as $p) {

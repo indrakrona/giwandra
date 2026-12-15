@@ -69,6 +69,8 @@ class DatabaseSeeder extends Seeder
                 'slug' => $c['slug'],
                 'sector' => $c['sector'],
                 'founded' => $c['founded'] ?? null,
+                'legal_name' => $c['legal_name'] ?? null,
+                'address' => $c['address'] ?? null,
                 'website_url' => $c['url'] ?? null,
                 'summary' => $c['summary'],
                 'body' => implode("\n\n", $c['body'] ?? []),

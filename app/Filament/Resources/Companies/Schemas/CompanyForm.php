@@ -37,6 +37,12 @@ class CompanyForm
                 Textarea::make('body')->label('Description')->rows(6)->helperText('A blank line starts a new paragraph.'),
                 Textarea::make('role')->label('Role in the Giwandra group')->rows(2),
             ]),
+            Section::make('Legal entity')->description('Shown on the company page and in search results. Optional.')->collapsible()->schema([
+                Grid::make(2)->schema([
+                    TextInput::make('legal_name')->label('Legal name')->placeholder('PT …'),
+                    Textarea::make('address')->label('Office address')->rows(2),
+                ]),
+            ]),
             Section::make('Logo and cover')->description('The logo sits on top of the cover photo on cards and the company page. Use a white logo.')->schema([
                 Grid::make(2)->schema([
                     MediaPicker::make('logo', 'Logo (white, transparent)'),

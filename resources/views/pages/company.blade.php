@@ -12,6 +12,8 @@
         'description' => $company->summary,
         'foundingDate' => $company->founded,
         'logo' => $company->logo ? media_url($company->logo) : null,
+        'legalName' => $company->legal_name,
+        'address' => $company->address ? ['@type' => 'PostalAddress', 'streetAddress' => str_replace("\n", ', ', $company->address), 'addressCountry' => 'ID'] : null,
         'parentOrganization' => ['@id' => url('/').'#organization'],
     ]),
 ])
@@ -43,6 +45,8 @@
                 <dl class="stack" style="gap: 20px; margin: 0">
                     <div><dt class="eyebrow">Sector</dt><dd style="margin: 6px 0 0" class="h3">{{ $company->sector }}</dd></div>
                     @if ($company->founded)<div><dt class="eyebrow">Founded</dt><dd style="margin: 6px 0 0" class="h3">{{ $company->founded }}</dd></div>@endif
+                    @if ($company->legal_name)<div><dt class="eyebrow">Company</dt><dd style="margin: 6px 0 0" class="muted">{{ $company->legal_name }}</dd></div>@endif
+                    @if ($company->address)<div><dt class="eyebrow">Office</dt><dd style="margin: 6px 0 0; white-space: pre-line" class="muted">{{ $company->address }}</dd></div>@endif
                     @if ($company->role)<div><dt class="eyebrow">Role in the group</dt><dd style="margin: 6px 0 0" class="muted">{{ $company->role }}</dd></div>@endif
                 </dl>
             </div>
