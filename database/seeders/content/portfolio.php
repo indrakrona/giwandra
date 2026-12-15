@@ -106,8 +106,8 @@ return [
     ],
     [
         'slug' => 'hextoria',
-        'logo' => null,
-        'logo_text' => 'HEXTORIA',
+        'logo' => 'images/logos/hextoria-white.svg',
+        'logo_text' => null,
         'name' => 'Hextoria',
         'sector' => 'Events and activation',
         'founded' => null,
@@ -120,7 +120,7 @@ return [
             'Alongside its events work, Hextoria advises companies on blockchain and builds blockchain-based products, helping organisations see where the technology fits and turning it into working solutions.',
         ],
         'role' => 'Events and activation capability for the group and its clients, plus blockchain advisory and development.',
-        'cover' => null,
+        'cover' => 'images/covers/hextoria.jpg',
         'gallery' => [],
     ],
 ];
