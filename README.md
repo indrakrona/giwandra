@@ -61,3 +61,14 @@ php artisan filament:optimize
 ```
 
 Add the scheduler to cron (`* * * * * php artisan schedule:run`) so old analytics are pruned after 25 months. Back up `database/database.sqlite` and `storage/app/public` (or your MySQL database).
+
+## Staging on the Hostinger VPS
+
+Two Docker Manager projects on the VPS (the existing Traefik project handles HTTPS):
+
+- `giwandra-builder` (`deploy/hostinger/builder-compose.yml`): builds the `giwandra-web:main` image on the VPS straight from this public repo.
+- `giwandra-staging` (`deploy/hostinger/docker-compose.yml`): runs the site and the scheduler. SQLite and uploaded media live in Docker volumes, so they survive redeploys. On every start the container migrates, fills any empty content tables, creates the admin account from `ADMIN_EMAIL`/`ADMIN_PASSWORD` if it does not exist yet, and caches config and routes.
+
+Staging is locked with a shared password (`STAGING_AUTH_USER` / `STAGING_AUTH_PASSWORD`) and sends noindex (`GIWANDRA_NOINDEX=true`). Remove both for production.
+
+To deploy new code after pushing to `main`: redeploy `giwandra-builder` with a new `BUILD` value, then redeploy `giwandra-staging` with a new `DEPLOY_REV` value.

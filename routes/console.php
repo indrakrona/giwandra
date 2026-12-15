@@ -3,7 +3,12 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 
-Artisan::command('cms:admin {email} {--name=Admin} {--password=}', function (string $email) {
+Artisan::command('cms:admin {email} {--name=Admin} {--password=} {--if-missing : Do nothing if the account already exists}', function (string $email) {
+    if ($this->option('if-missing') && User::where('email', $email)->exists()) {
+        $this->info("CMS account {$email} already exists.");
+
+        return 0;
+    }
     $password = $this->option('password') ?: $this->secret('Password (at least 10 characters)');
     if (strlen((string) $password) < 10) {
         $this->error('Use at least 10 characters.');

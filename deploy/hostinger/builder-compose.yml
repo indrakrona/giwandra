@@ -1,0 +1,12 @@
+# One-shot builder: builds the Giwandra image on the VPS from the public GitHub repo.
+# To deploy new code: Docker Manager → giwandra-builder → change BUILD and redeploy,
+# then change DEPLOY_REV in giwandra-staging and redeploy it.
+services:
+  build:
+    image: docker:27-cli
+    restart: "no"
+    environment:
+      BUILD: ${BUILD}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    entrypoint: ["sh", "-c", "docker build -t giwandra-web:main https://github.com/indrakrona/giwandra.git#main && echo GIWANDRA-BUILD-OK && docker image inspect giwandra-web:main --format 'IMAGE {{.Id}} {{.Created}}' || echo GIWANDRA-BUILD-FAILED"]

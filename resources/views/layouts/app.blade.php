@@ -4,7 +4,7 @@
     $metaDescription = ($description ?? null) ?: $site['seo_description'];
     $shareImage = media_url(($ogImage ?? null) ?: $site['og_image']);
     $canonicalUrl = $canonical ?? url()->current();
-    $robots = (($noindex ?? false) || ! ($s['allow_indexing'] ?? true)) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+    $robots = (($noindex ?? false) || config('app.noindex') || ! ($s['allow_indexing'] ?? true)) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 
     $org = array_filter([
         '@type' => 'Organization',

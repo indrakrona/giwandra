@@ -41,6 +41,13 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    // Staging: tell search engines not to index anything, whatever the CMS setting says.
+    'noindex' => (bool) env('GIWANDRA_NOINDEX', false),
+    'staging_auth' => [
+        'user' => env('STAGING_AUTH_USER', 'giwandra'),
+        'password' => env('STAGING_AUTH_PASSWORD', ''),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

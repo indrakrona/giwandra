@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
+        $middleware->web(prepend: [\App\Http\Middleware\StagingLock::class]);
         $middleware->alias([
             'site.track' => \App\Http\Middleware\TrackPageView::class,
             'site.cache' => \App\Http\Middleware\CachePage::class,

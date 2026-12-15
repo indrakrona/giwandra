@@ -35,7 +35,7 @@ class SeoController extends Controller
 
     public function robots(): Response
     {
-        if (! Setting::get('allow_indexing', true)) {
+        if (config('app.noindex') || ! Setting::get('allow_indexing', true)) {
             return response("User-agent: *\nDisallow: /\n", 200, ['Content-Type' => 'text/plain']);
         }
         $lines = ["User-agent: *", "Allow: /", "Disallow: /admin", ""];
