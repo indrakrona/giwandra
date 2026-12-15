@@ -22,9 +22,9 @@ return [
     ],
     'leadership' => [
         ['name' => 'Indra Jaya', 'role' => 'Founding Partner', 'photo' => 'images/team/indra-jaya.jpg', 'bio' => 'Indra founded Krona in 2013 and chairs Impact ThinkLab. He sets Giwandra Capital\'s strategy and works alongside the founders across the portfolio, bringing more than a decade of building Indonesian companies in marketing, media and technology.', 'highlights' => [
-            ['value' => '2013', 'label' => 'Founded Krona'],
-            ['value' => 'Chair', 'label' => 'Impact ThinkLab'],
-            ['value' => '10+ years', 'label' => 'Building Indonesian companies'],
+            ['value' => '15+ Years', 'label' => 'Serial Entrepreneur'],
+            ['value' => 'Univ. Indonesia', 'label' => 'German Studies Graduate'],
+            ['value' => 'Kadin Indonesia', 'label' => 'Active Committee'],
         ]],
     ],
 ];
