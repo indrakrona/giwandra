@@ -5,7 +5,7 @@ return [
         'eyebrow' => 'Growth capital · Indonesia',
         'title' => 'Building the companies that will shape Indonesia\'s next economy.',
         'lead' => 'Giwandra Capital invests in and builds digital, creative and sustainable businesses. We bring capital, operating know-how and a network of sister companies, and we stay for the long climb.',
-        'image' => 'images/photos/jakarta-thamrin.jpg',
+        'image' => 'images/photos/jakarta-skyline.jpg',
     ],
     'intro' => [
         'eyebrow' => 'Who we are',

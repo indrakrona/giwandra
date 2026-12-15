@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
     private function media(): void
     {
         $alts = [
-            'jakarta-thamrin' => 'Jalan M.H. Thamrin and the Selamat Datang Monument at Bundaran HI, Jakarta',
+            'jakarta-skyline' => 'Aerial view of the Thamrin–Sudirman skyline in central Jakarta, with Wisma 46 at the centre',
             'strategy-session' => 'Two people mapping a strategy on a wall',
             'team-laptop' => 'A team working together around one laptop',
             'analytics' => 'Analytics dashboard on a laptop screen',
@@ -167,7 +167,7 @@ class DatabaseSeeder extends Seeder
             ]],
             ['contact', 'Contact', 6, false, null, [
                 self::b('page_header', ['eyebrow' => 'Contact', 'title' => 'Let\'s talk.', 'lead' => 'Founders, co-investors, partners and journalists: tell us a little about yourself and we will reply within a few working days.']),
-                self::b('contact_form', ['image' => 'images/photos/jakarta-thamrin.jpg', 'success' => 'Thank you. Your message has reached us and we will be in touch soon.']),
+                self::b('contact_form', ['image' => 'images/photos/jakarta-skyline.jpg', 'success' => 'Thank you. Your message has reached us and we will be in touch soon.']),
             ]],
             ['privacy-policy', 'Privacy Policy', 90, false, 'How Giwandra Capital collects and protects personal data', [
                 self::b('page_header', ['eyebrow' => 'Legal', 'title' => 'Privacy Policy', 'lead' => 'How PT Giwandra Capital International collects, uses and protects your personal data. Last updated: '.now()->format('j F Y').'.']),
