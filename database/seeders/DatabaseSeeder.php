@@ -146,7 +146,7 @@ class DatabaseSeeder extends Seeder
                 self::b('features', ['eyebrow' => 'What we look for', 'title' => 'The companies we want to stand behind.', 'columns' => 4, 'background' => 'light', 'items' => $approach['look_for']]),
                 self::b('split_list', ['eyebrow' => 'How we invest', 'title' => 'Build, back, scale.', 'body' => 'We are flexible about structure and firm about partnership. Whatever the model, we take an active ownership role.', 'style' => 'stack', 'items' => $approach['models'], 'background' => 'raised']),
                 self::b('split_list', ['eyebrow' => 'The Giwandra platform', 'title' => 'Capabilities every company can call on.', 'body' => 'Our portfolio companies are also each other\'s partners. A new company joins a group that can market it, train it in AI, reach its customers and, one day, help it buy or sell a business.', 'style' => 'table', 'items' => array_map(fn ($r) => ['title' => $r['company'], 'text' => $r['capability']], $approach['platform']), 'background' => 'light']),
-                self::b('steps', ['eyebrow' => 'Working with us', 'title' => 'From first conversation to long-term ownership.', 'items' => $approach['process'], 'background' => 'navy']),
+                self::b('steps', ['eyebrow' => 'Working with us', 'title' => 'From first conversation to long-term ownership.', 'items' => $approach['process'], 'background' => 'raised']),
                 self::b('cta', ['title' => 'Raising capital or looking for a partner?', 'text' => 'Tell us about your company. We reply to every founder who writes to us.', 'button_label' => 'Start a conversation', 'button_url' => '/contact']),
             ]],
             ['portfolio', 'Portfolio', 3, true, 'Our portfolio companies', [

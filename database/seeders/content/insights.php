@@ -7,7 +7,7 @@ return [
         'title' => 'Indonesia\'s next economy will be digital, creative and green',
         'category' => 'Perspective',
         'date' => '2026-12-01',
-        'image' => 'images/photos/jakarta-skyline.jpg',
+        'image' => 'images/photos/jakarta-thamrin-street.jpg',
         'excerpt' => 'Why we build where technology, creativity and sustainability meet.',
         'body' => [
             'For two decades, Indonesian growth was driven by commodities and consumption. The next decades will be shaped by something different: the digital services people use every day, the creative industries that tell Indonesian stories, and the shift to cleaner ways of producing and consuming.',

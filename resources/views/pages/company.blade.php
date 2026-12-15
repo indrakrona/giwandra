@@ -8,11 +8,11 @@
     'schema' => array_filter([
         '@type' => 'Organization',
         'name' => $company->name,
+        'legalName' => $company->legal_name,
         'url' => $company->website_url,
         'description' => $company->summary,
         'foundingDate' => $company->founded,
         'logo' => $company->logo ? media_url($company->logo) : null,
-        'legalName' => $company->legal_name,
         'address' => $company->address ? ['@type' => 'PostalAddress', 'streetAddress' => str_replace("\n", ', ', $company->address), 'addressCountry' => 'ID'] : null,
         'parentOrganization' => ['@id' => url('/').'#organization'],
     ]),
@@ -28,32 +28,30 @@
         </div>
     </x-page-hero>
 
-    @if ($company->cover)
-        <div class="container" style="margin-top: clamp(40px, 6vw, 72px)">
-            <div class="brand-banner reveal">
-                <img class="brand-banner__img" src="{{ media_url($company->cover) }}" alt="" style="object-position: {{ $company->cover_position ?: 'center' }}">
-                @if ($company->logo || $company->logo_text)
-                    <div class="brand-plate brand-plate--lg"><x-brand-logo :company="$card" /></div>
-                @endif
-            </div>
-        </div>
-    @endif
-
+    {{-- Profile: photo beside the story and the facts, so the photo never shows larger than its source. --}}
     <section class="section">
-        <div class="container split">
-            <div class="stack reveal" style="gap: 24px">
-                <dl class="stack" style="gap: 20px; margin: 0">
-                    <div><dt class="eyebrow">Sector</dt><dd style="margin: 6px 0 0" class="h3">{{ $company->sector }}</dd></div>
-                    @if ($company->founded)<div><dt class="eyebrow">Founded</dt><dd style="margin: 6px 0 0" class="h3">{{ $company->founded }}</dd></div>@endif
-                    @if ($company->legal_name)<div><dt class="eyebrow">Company</dt><dd style="margin: 6px 0 0" class="muted">{{ $company->legal_name }}</dd></div>@endif
-                    @if ($company->address)<div><dt class="eyebrow">Office</dt><dd style="margin: 6px 0 0; white-space: pre-line" class="muted">{{ $company->address }}</dd></div>@endif
-                    @if ($company->role)<div><dt class="eyebrow">Role in the group</dt><dd style="margin: 6px 0 0" class="muted">{{ $company->role }}</dd></div>@endif
+        <div class="container company-profile">
+            @if ($company->cover)
+                <div class="brand-banner reveal">
+                    <img class="brand-banner__img" src="{{ media_url($company->cover) }}" alt="" style="object-position: {{ $company->cover_position ?: 'center' }}">
+                    @if ($company->logo || $company->logo_text)
+                        <div class="brand-plate brand-plate--lg"><x-brand-logo :company="$card" /></div>
+                    @endif
+                </div>
+            @endif
+            <div class="stack reveal" style="gap: 28px">
+                <div class="stack" style="gap: 16px">
+                    @foreach ($company->paragraphs() as $p)
+                        <p class="{{ $loop->first ? 'body-lg' : 'muted' }}">{{ $p }}</p>
+                    @endforeach
+                </div>
+                <dl class="facts">
+                    <div><dt>Sector</dt><dd>{{ $company->sector }}</dd></div>
+                    @if ($company->founded)<div><dt>Founded</dt><dd>{{ $company->founded }}</dd></div>@endif
+                    @if ($company->legal_name)<div><dt>Company</dt><dd>{{ $company->legal_name }}</dd></div>@endif
+                    @if ($company->address)<div><dt>Office</dt><dd style="white-space: pre-line">{{ $company->address }}</dd></div>@endif
+                    @if ($company->role)<div class="facts__wide"><dt>Role in the group</dt><dd>{{ $company->role }}</dd></div>@endif
                 </dl>
-            </div>
-            <div class="stack reveal" style="gap: 20px">
-                @foreach ($company->paragraphs() as $p)
-                    <p class="{{ $loop->first ? 'body-lg' : 'muted' }}">{{ $p }}</p>
-                @endforeach
             </div>
         </div>
     </section>
@@ -76,7 +74,10 @@
 
     <section class="section">
         <div class="container">
-            <div class="section-head reveal"><span class="eyebrow">More from the portfolio</span></div>
+            <div class="section-head section-head--row reveal">
+                <h2 class="h2">More from the portfolio.</h2>
+                <a class="link-arrow" href="{{ route('portfolio.index') }}">All companies <span aria-hidden="true">→</span></a>
+            </div>
             <div class="grid grid--3">
                 @foreach ($others as $other)
                     <x-company-card :company="$other" />
@@ -84,4 +85,6 @@
             </div>
         </div>
     </section>
+
+    <x-cta title="Building something that matters?" text="We would like to hear from founders, co-investors and partners who share a long view of Indonesia." />
 @endsection

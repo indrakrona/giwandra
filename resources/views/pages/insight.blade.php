@@ -21,7 +21,7 @@
 @section('content')
     <article>
         <header class="section--tight" style="padding-bottom: 32px">
-            <div class="container" style="max-width: 880px">
+            <div class="container article-head">
                 <div class="stack" style="gap: 18px">
                     <a class="link-arrow" href="{{ route('insights.index') }}"><span aria-hidden="true">←</span> All insights</a>
                     <div class="meta"><span class="eyebrow">{{ $post->category }}</span>@if ($post->published_at)<time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time>@endif</div>
@@ -30,8 +30,8 @@
             </div>
         </header>
         @if ($post->image)
-            <div class="container" style="max-width: 1100px">
-                <div class="photo" style="aspect-ratio: 21 / 9"><img src="{{ media_url($post->image) }}" alt=""></div>
+            <div class="container article-figure">
+                <div class="photo" style="aspect-ratio: 16 / 9"><img src="{{ media_url($post->image) }}" alt="" style="object-position: center 70%"></div>
             </div>
         @endif
         <div class="container section--tight">
@@ -46,11 +46,13 @@
     @if (count($more))
         <section class="section section--raised">
             <div class="container">
-                <div class="section-head reveal"><span class="eyebrow">Keep reading</span></div>
+                <div class="section-head section-head--row reveal"><h2 class="h2">Keep reading.</h2><a class="link-arrow" href="{{ route('insights.index') }}">All insights <span aria-hidden="true">→</span></a></div>
                 <div class="grid grid--2">
                     @foreach ($more as $m)<x-insight-card :insight="$m" />@endforeach
                 </div>
             </div>
         </section>
     @endif
+
+    <x-cta />
 @endsection

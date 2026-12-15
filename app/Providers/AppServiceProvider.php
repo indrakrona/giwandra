@@ -14,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::composer(['layouts.*', 'pages.*', 'blocks.*', 'components.*'], function ($view) {
+        View::composer(['layouts.*', 'pages.*', 'blocks.*', 'components.*', 'errors.*'], function ($view) {
             $view->with('site', Site::data());
         });
     }
