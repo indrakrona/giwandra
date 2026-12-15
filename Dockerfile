@@ -15,9 +15,9 @@ WORKDIR /var/www/html
 COPY --chown=www-data:www-data composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
 COPY --chown=www-data:www-data . .
-RUN composer dump-autoload --optimize --no-dev \
+RUN mkdir -p database/runtime storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && rm -f .env public/hot \
-    && mkdir -p database/runtime storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && composer dump-autoload --optimize --no-dev \
     && chown -R www-data:www-data database storage bootstrap/cache public
 COPY --chmod=755 docker/entrypoint.d/ /etc/entrypoint.d/
 USER www-data
