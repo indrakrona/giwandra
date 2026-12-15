@@ -421,3 +421,26 @@ p, .lead, .caption, li { text-wrap: pretty; }
 /* 404 */
 .error-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 .article-figure + .section--tight { padding-top: clamp(32px, 5vh, 48px); }
+
+/* Leadership. One leader: portrait and text form one spread. The heading sits on the portrait's top edge,
+   the highlights on its bottom edge, so the text column spans the full portrait height without floating. */
+.leader-feature { display: grid; grid-template-columns: auto minmax(0, 680px); grid-template-rows: auto auto 1fr;
+  grid-template-areas: "photo head" "photo person" "photo facts"; column-gap: clamp(40px, 6vw, 96px); row-gap: clamp(24px, 4vh, 36px); }
+.leader-feature__photo { grid-area: photo; height: min(64vh, 560px); aspect-ratio: 4 / 5; width: auto; max-height: none; }
+.leader-feature__head { grid-area: head; padding-top: 4px; }
+.leader-feature__person { grid-area: person; display: flex; flex-direction: column; gap: 12px; }
+.leader-feature__facts { grid-area: facts; align-self: end; }
+.leader-feature__name { font: 600 clamp(24px, min(2.2vw, 4vh), 30px)/1.15 var(--font-display); color: var(--heading); letter-spacing: -.01em; margin: 0; }
+.leader-feature__role { margin: 0 0 4px; font-size: 15px; color: var(--accent-text); font-weight: 600; }
+.highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding-top: 20px; border-top: 1px solid var(--border); }
+.highlights > div { display: flex; flex-direction: column; gap: 6px; }
+.highlights dd { order: -1; margin: 0; font: 600 clamp(20px, min(2vw, 3.6vh), 28px)/1.1 var(--font-display); color: var(--heading); }
+.highlights dt { font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(24px, 3vw, 40px); }
+.person-card { display: flex; flex-direction: column; gap: 8px; }
+.person-card__photo { aspect-ratio: 4 / 5; margin-bottom: 12px; }
+@media (max-width: 900px) {
+  .leader-feature { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "photo" "person" "facts"; row-gap: 28px; }
+  .leader-feature__photo { height: auto; width: 100%; max-width: 440px; }
+}
+@media (max-width: 520px) { .highlights { gap: 14px; } .highlights dt { font-size: 13px; } }

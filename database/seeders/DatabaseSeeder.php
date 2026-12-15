@@ -138,7 +138,7 @@ class DatabaseSeeder extends Seeder
                 self::b('story', ['items' => $about['story'], 'background' => 'light']),
                 self::b('statements', ['items' => [['label' => 'Mission', 'text' => $about['mission']], ['label' => 'Vision', 'text' => $about['vision']]], 'background' => 'raised']),
                 self::b('features', ['eyebrow' => 'Values', 'title' => 'What we hold ourselves to.', 'columns' => 5, 'background' => 'light', 'items' => $about['values']]),
-                self::b('team', ['eyebrow' => 'Leadership', 'title' => 'The people behind the platform.', 'people' => $about['leadership']]),
+                self::b('team', ['eyebrow' => 'Leadership', 'title' => 'Led by an operator.', 'people' => $about['leadership']]),
                 self::b('cta', ['title' => 'Building something that matters?', 'text' => 'We would like to hear from founders, co-investors and partners who share a long view of Indonesia.', 'button_label' => 'Start a conversation', 'button_url' => '/contact']),
             ]],
             ['approach', 'Approach', 2, true, null, [

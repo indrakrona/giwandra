@@ -161,7 +161,11 @@ class Blocks
                     TextInput::make('name')->required(),
                     TextInput::make('role'),
                     MediaPicker::make('photo', 'Portrait'),
-                    Textarea::make('bio')->rows(3),
+                    Textarea::make('bio')->rows(3)->columnSpanFull(),
+                    Repeater::make('highlights')->label('Highlights (up to 3)')->schema([
+                        TextInput::make('value')->label('Figure or name')->required()->maxLength(24),
+                        TextInput::make('label')->label('What it means')->required()->maxLength(60),
+                    ])->columns(2)->maxItems(3)->defaultItems(0)->columnSpanFull(),
                 ])->columns(2)->collapsible()->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
             ]),
 
