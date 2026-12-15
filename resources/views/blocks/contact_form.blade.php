@@ -6,7 +6,7 @@
             <div class="stack" style="gap: 8px"><span class="eyebrow">Office</span><span style="white-space: pre-line"><strong>{{ $site['legal_name'] }}</strong>
 {{ $site['address'] }}</span></div>
             @if (!empty($data['image']))
-                <div class="photo" style="aspect-ratio: 4 / 3; margin-top: 8px"><img src="{{ media_url($data['image']) }}" alt="" loading="lazy"></div>
+                <div class="photo contact-photo"><img src="{{ media_url($data['image']) }}" alt="" loading="lazy"></div>
             @endif
         </div>
         <div>

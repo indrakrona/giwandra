@@ -88,7 +88,7 @@ class Blocks
                 ...static::heading(),
                 Textarea::make('lead')->rows(2),
                 Grid::make(2)->schema([
-                    Select::make('columns')->options([2 => '2 columns', 3 => '3 columns', 4 => '4 columns'])->default(3)->native(false),
+                    Select::make('columns')->options([2 => '2 columns', 3 => '3 columns', 4 => '4 columns', 5 => '5 columns'])->default(3)->native(false),
                     static::background(),
                 ]),
                 Repeater::make('items')->label('Cards')->schema([

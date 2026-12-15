@@ -23,7 +23,7 @@
                 @endforeach
             </div>
         @endif
-        <div class="grid grid--3">
+        <div class="grid grid--cards-4">
             @foreach ($companies as $company)
                 <x-company-card :company="$company" />
             @endforeach

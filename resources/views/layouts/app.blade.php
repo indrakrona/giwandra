@@ -68,7 +68,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600&family=Space+Grotesk:wght@500;600&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/giwandra.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/giwandra.css') }}?v=3">
     <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     <script>
         {{-- Google Consent Mode v2: everything denied until the visitor chooses. --}}

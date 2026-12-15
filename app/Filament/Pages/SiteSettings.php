@@ -60,7 +60,7 @@ class SiteSettings extends Page
             // SEO
             'seo_title_suffix' => ' | Giwandra Capital',
             'seo_description' => 'Giwandra Capital is an Indonesian investment holding company backing founders in technology, creative industries and the green economy.',
-            'og_image' => 'images/photos/marina-bay.jpg',
+            'og_image' => 'images/photos/jakarta-thamrin.jpg',
             'google_verification' => '',
             'bing_verification' => '',
             'allow_indexing' => true,

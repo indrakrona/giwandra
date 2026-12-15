@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
     private function media(): void
     {
         $alts = [
-            'marina-bay' => 'City skyline at blue hour',
+            'jakarta-thamrin' => 'Jalan M.H. Thamrin and the Selamat Datang Monument at Bundaran HI, Jakarta',
             'strategy-session' => 'Two people mapping a strategy on a wall',
             'team-laptop' => 'A team working together around one laptop',
             'analytics' => 'Analytics dashboard on a laptop screen',
@@ -123,7 +123,7 @@ class DatabaseSeeder extends Seeder
                 self::b('hero', $home['hero'] + ['primary_label' => 'Explore our portfolio', 'primary_url' => '/portfolio', 'secondary_label' => 'How we invest', 'secondary_url' => '/approach']),
                 self::b('intro_stats', $home['intro'] + ['stats' => $home['stats']]),
                 self::b('features', ['eyebrow' => 'Where we invest', 'title' => 'Four forces shaping the next decade.', 'lead' => 'We back companies where Indonesia\'s growth is heading: digital, creative, connected and cleaner.', 'columns' => 4, 'background' => 'raised', 'items' => $home['themes']]),
-                self::b('portfolio_grid', ['eyebrow' => 'Portfolio', 'title' => 'A family of companies that make each other stronger.', 'limit' => 6, 'link_label' => 'See the full portfolio']),
+                self::b('portfolio_grid', ['eyebrow' => 'Portfolio', 'title' => 'A family of companies that make each other stronger.', 'limit' => 4, 'link_label' => 'See the full portfolio']),
                 self::b('features', ['eyebrow' => 'Our approach', 'title' => 'More than capital.', 'lead' => 'Every company we back gets a seat at the table of a working group of businesses, and partners who have built companies themselves.', 'columns' => 3, 'background' => 'navy', 'items' => $home['approach'], 'link_label' => 'How we work with founders', 'link_url' => '/approach']),
                 self::b('split', $home['sustainability'] + ['bullets' => self::lines([
                     'Skills and access: AI literacy, training and communities that open doors.',
@@ -137,7 +137,7 @@ class DatabaseSeeder extends Seeder
                 self::b('page_header', $about['hero']),
                 self::b('story', ['items' => $about['story'], 'background' => 'light']),
                 self::b('statements', ['items' => [['label' => 'Mission', 'text' => $about['mission']], ['label' => 'Vision', 'text' => $about['vision']]], 'background' => 'raised']),
-                self::b('features', ['eyebrow' => 'Values', 'title' => 'What we hold ourselves to.', 'columns' => 3, 'background' => 'light', 'items' => $about['values']]),
+                self::b('features', ['eyebrow' => 'Values', 'title' => 'What we hold ourselves to.', 'columns' => 5, 'background' => 'light', 'items' => $about['values']]),
                 self::b('team', ['eyebrow' => 'Leadership', 'title' => 'The people behind the platform.', 'people' => $about['leadership']]),
                 self::b('cta', ['title' => 'Building something that matters?', 'text' => 'We would like to hear from founders, co-investors and partners who share a long view of Indonesia.', 'button_label' => 'Start a conversation', 'button_url' => '/contact']),
             ]],
@@ -167,7 +167,7 @@ class DatabaseSeeder extends Seeder
             ]],
             ['contact', 'Contact', 6, false, null, [
                 self::b('page_header', ['eyebrow' => 'Contact', 'title' => 'Let\'s talk.', 'lead' => 'Founders, co-investors, partners and journalists: tell us a little about yourself and we will reply within a few working days.']),
-                self::b('contact_form', ['image' => 'images/photos/marina-bay.jpg', 'success' => 'Thank you. Your message has reached us and we will be in touch soon.']),
+                self::b('contact_form', ['image' => 'images/photos/jakarta-thamrin.jpg', 'success' => 'Thank you. Your message has reached us and we will be in touch soon.']),
             ]],
             ['privacy-policy', 'Privacy Policy', 90, false, 'How Giwandra Capital collects and protects personal data', [
                 self::b('page_header', ['eyebrow' => 'Legal', 'title' => 'Privacy Policy', 'lead' => 'How PT Giwandra Capital International collects, uses and protects your personal data. Last updated: '.now()->format('j F Y').'.']),
