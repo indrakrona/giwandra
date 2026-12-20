@@ -1,0 +1,83 @@
+# Giwandra Capital: live site on the Hostinger VPS (Docker Manager + the existing Traefik project).
+# Deployed as the Docker Manager project `giwandra-staging`, so it keeps the same database and media volumes.
+# Serves https://giwandra.com; www.giwandra.com and the old staging address redirect to it.
+# Required environment: APP_KEY, ADMIN_EMAIL, ADMIN_PASSWORD
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  web:
+    logging: *logging
+    # Built on the VPS by the one-shot `giwandra-builder` project (builder-compose.yml).
+    image: giwandra-web:${IMAGE_TAG:-main}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      APP_NAME: "Giwandra Capital"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY}
+      APP_URL: https://giwandra.com
+      APP_TIMEZONE: Asia/Jakarta
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warning
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/runtime/database.sqlite
+      SESSION_DRIVER: file
+      SESSION_SECURE_COOKIE: "true"
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      MAIL_FROM_ADDRESS: hello@giwandra.com
+      MAIL_FROM_NAME: "Giwandra Capital"
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_NAME: ${ADMIN_NAME:-Admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # Public site: no password lock, search engines allowed.
+      STAGING_AUTH_PASSWORD: ""
+      GIWANDRA_NOINDEX: "false"
+      DEPLOY_REV: ${DEPLOY_REV:-0}  # change after a new build to recreate the container
+      TZ: Asia/Jakarta
+    volumes:
+      - db:/var/www/html/database/runtime
+      - media:/var/www/html/storage/app/public
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.giwandra.rule: Host(`giwandra.com`) || Host(`www.giwandra.com`) || Host(`giwandra-staging.31-97-67-61.sslip.io`)
+      traefik.http.routers.giwandra.entrypoints: websecure
+      traefik.http.routers.giwandra.tls.certresolver: letsencrypt
+      traefik.http.routers.giwandra.middlewares: giwandra-canonical
+      traefik.http.middlewares.giwandra-canonical.redirectregex.regex: ^https?://(www\.giwandra\.com|giwandra-staging\.31-97-67-61\.sslip\.io)/(.*)
+      traefik.http.middlewares.giwandra-canonical.redirectregex.replacement: https://giwandra.com/$${2}
+      traefik.http.middlewares.giwandra-canonical.redirectregex.permanent: "true"
+      traefik.http.services.giwandra.loadbalancer.server.port: "8080"
+
+  scheduler:
+    logging: *logging
+    image: giwandra-web:${IMAGE_TAG:-main}
+    pull_policy: never
+    restart: unless-stopped
+    command: ["php", "/var/www/html/artisan", "schedule:work"]
+    environment:
+      APP_KEY: ${APP_KEY}
+      APP_ENV: production
+      APP_URL: https://giwandra.com
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/runtime/database.sqlite
+      CACHE_STORE: file
+      LOG_CHANNEL: stderr
+      AUTORUN_ENABLED: "false"
+      GIWANDRA_ROLE: scheduler
+      TZ: Asia/Jakarta
+    volumes:
+      - db:/var/www/html/database/runtime
+    depends_on:
+      web: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "healthcheck-schedule"]
+      start_period: 20s
+
+volumes:
+  db:
+  media:

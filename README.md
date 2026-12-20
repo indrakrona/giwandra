@@ -62,7 +62,11 @@ php artisan filament:optimize
 
 Add the scheduler to cron (`* * * * * php artisan schedule:run`) so old analytics are pruned after 25 months. Back up `database/database.sqlite` and `storage/app/public` (or your MySQL database).
 
-## Staging on the Hostinger VPS
+## Live site on the Hostinger VPS
+
+https://giwandra.com has been live since 20 December 2026. DNS is managed at IDwebhost (nameservers `srsx1`–`srsx4.idwebhost.id`): A records for `giwandra.com` and `www` point to the VPS at 31.97.67.61. The Docker Manager project is still called `giwandra-staging`, so it keeps its database and media volumes, but it now runs `deploy/hostinger/docker-compose.production.yml`: no password lock, indexing allowed, and `www.giwandra.com` plus the old staging address redirect permanently to https://giwandra.com.
+
+## Staging setup (history)
 
 Two Docker Manager projects on the VPS (the existing Traefik project handles HTTPS):
 
@@ -71,4 +75,4 @@ Two Docker Manager projects on the VPS (the existing Traefik project handles HTT
 
 Staging is locked with a shared password (`STAGING_AUTH_USER` / `STAGING_AUTH_PASSWORD`) and sends noindex (`GIWANDRA_NOINDEX=true`). Remove both for production.
 
-To deploy new code after pushing to `main`: redeploy `giwandra-builder` with a new `BUILD` value, then redeploy `giwandra-staging` with a new `DEPLOY_REV` value.
+To deploy new code after pushing to `main`: redeploy `giwandra-builder` with a new `BUILD` value, then redeploy `giwandra-staging` with a new `DEPLOY_REV` value, using the content of `deploy/hostinger/docker-compose.production.yml`.
