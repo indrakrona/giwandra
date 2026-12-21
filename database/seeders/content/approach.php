@@ -24,6 +24,7 @@ return [
         ['company' => 'Ladies.id', 'capability' => 'Audience, community and research with Indonesian women'],
         ['company' => 'pindahtangan.id', 'capability' => 'Business acquisitions, exits and deal process'],
         ['company' => 'Hextoria', 'capability' => 'Events, brand activations and blockchain development'],
+        ['company' => 'diPantau', 'capability' => 'Website uptime monitoring and outage alerts'],
     ],
     'process' => [
         ['title' => 'Conversation', 'text' => 'An open first meeting about your business, your plans and what you need.'],

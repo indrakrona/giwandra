@@ -171,8 +171,8 @@ p { margin: 0; }
 .tag { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--gold-12); color: var(--gold-deep); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
 .theme-navy .tag { background: rgba(212, 189, 146, .16); color: var(--gold-light); }
 
-.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-8); }
-.filter { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-raised); color: var(--text); font: 500 14px/1 var(--font-sans); cursor: pointer; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-8); }
+.filter { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-raised); color: var(--text); font: 500 14px/1 var(--font-sans); cursor: pointer; }
 .filter[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
 
 /* Insight cards */

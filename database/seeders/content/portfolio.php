@@ -123,4 +123,28 @@ return [
         'cover' => 'images/covers/hextoria.jpg',
         'gallery' => [],
     ],
+    [
+        'slug' => 'dipantau',
+        'logo' => 'images/logos/dipantau-white.svg',
+        'logo_text' => null,
+        'name' => 'diPantau',
+        'sector' => 'Technology',
+        'founded' => null,
+        'legal_name' => null,
+        'address' => null,
+        'url' => 'https://dipantau.com',
+        'summary' => 'Website uptime monitoring for Indonesian businesses, with alerts on WhatsApp, Telegram and email the moment a site goes down.',
+        'body' => [
+            'diPantau checks a website every minute: whether it answers, how fast, and whether the page still shows what it should. When something fails it checks again, then tells the team on WhatsApp, Telegram or email, in English or Bahasa Indonesia, and sends a second message when the site is back.',
+            'Alerts escalate with the length of an outage, from a dashboard notice to Telegram, email and WhatsApp, so a short blip stays quiet and a real outage reaches the right person. diPantau also warns two weeks before an SSL certificate expires, spots defacement when expected content disappears, and keeps 90 days of uptime and incident history.',
+        ],
+        'role' => 'Keeps the group\'s and its clients\' websites online, and brings a subscription software product to the portfolio.',
+        'cover' => 'images/covers/dipantau.jpg',
+        'gallery' => [
+            ['src' => 'images/portfolio/dipantau-landing.jpg', 'caption' => 'diPantau.com: monitoring for Indonesian businesses'],
+            ['src' => 'images/portfolio/dipantau-status-card.jpg', 'caption' => 'Live status, response times and outage alerts'],
+            ['src' => 'images/portfolio/dipantau-features.jpg', 'caption' => 'Uptime, SSL and defacement checks in one place'],
+            ['src' => 'images/portfolio/dipantau-brand.jpg', 'caption' => 'The diPantau brand: Know the moment your website goes down'],
+        ],
+    ],
 ];
