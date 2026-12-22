@@ -147,4 +147,28 @@ return [
             ['src' => 'images/portfolio/dipantau-brand.jpg', 'caption' => 'The diPantau brand: Know the moment your website goes down'],
         ],
     ],
+    [
+        'slug' => 'ailearning',
+        'logo' => 'images/logos/ailearning-white.svg',
+        'logo_text' => null,
+        'name' => 'ailearning',
+        'sector' => 'AI and technology',
+        'founded' => null,
+        'legal_name' => null,
+        'address' => 'The Plaza, Jl. M.H. Thamrin, Jakarta',
+        'url' => 'https://ailearning.impact.id',
+        'summary' => 'Impact ThinkLab\'s AI literacy platform for Indonesian teens, their teachers and their schools.',
+        'body' => [
+            'Teens already use AI. The question is whether they are ready for it. ailearning is Impact ThinkLab\'s AI literacy platform for junior and senior high school students (SMP and SMA/SMK), built so that AI becomes a tool for learning rather than a shortcut or a threat. Lessons are in Bahasa Indonesia, with English as a second language.',
+            'Students work through 18 short sessions per track, a safe AI Lab their teachers can see into, and real projects built with ZYDOO, an AI design-thinking method. Teachers get a six-module course and Guru Literasi AI certification; schools get a ready-to-run programme for KKA, co-curricular or extracurricular use, with progress reports. Progress is measured by AILIS, an AI Literacy Score from 1 to 100 across six abilities. The platform is in its pilot phase with its first partner schools.',
+        ],
+        'role' => 'Takes Impact ThinkLab\'s AI expertise into schools, and gives the group a footprint in education.',
+        'cover' => 'images/covers/ai-learning.jpg',
+        'gallery' => [
+            ['src' => 'images/portfolio/ai-learning-ailis.jpg', 'caption' => 'AILIS: six abilities, one AI Literacy Score from 1 to 100'],
+            ['src' => 'images/portfolio/ai-learning-tracks.jpg', 'caption' => 'One programme for students, teachers and schools'],
+            ['src' => 'images/portfolio/ai-learning-zydoo-cards.jpg', 'caption' => 'ZYDOO design-thinking cards at Impact ThinkLab\'s AI Executive Forum'],
+            ['src' => 'images/portfolio/ai-learning-zydoo-table.jpg', 'caption' => 'A ZYDOO session in progress at the AI Executive Forum'],
+        ],
+    ],
 ];
