@@ -11,6 +11,9 @@ return new class extends Migration
     /** Add diPantau (dipantau.com) to the portfolio, its media to the library and its row to the Approach platform table. */
     public function up(): void
     {
+        if (! Company::query()->exists()) {
+            return; // fresh install: the seeder adds it with everything else
+        }
         $c = collect(require database_path('seeders/content/portfolio.php'))->firstWhere('slug', 'dipantau');
         if ($c && ! Company::where('slug', 'dipantau')->exists()) {
             Company::create([

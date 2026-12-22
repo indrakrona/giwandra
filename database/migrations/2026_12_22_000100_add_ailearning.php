@@ -11,6 +11,9 @@ return new class extends Migration
     /** Add ailearning (ailearning.impact.id, by Impact ThinkLab) to the portfolio, its media to the library and its row to the Approach platform table. */
     public function up(): void
     {
+        if (! Company::query()->exists()) {
+            return; // fresh install: the seeder adds it with everything else
+        }
         $c = collect(require database_path('seeders/content/portfolio.php'))->firstWhere('slug', 'ailearning');
         if ($c && ! Company::where('slug', 'ailearning')->exists()) {
             Company::create([

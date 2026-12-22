@@ -18,6 +18,10 @@ return new class extends Migration
             Schema::table('pages', fn (Blueprint $t) => $t->boolean('show_in_footer')->default(false)->after('show_in_nav'));
         }
 
+        if (! Page::query()->exists()) {
+            return; // fresh install: the seeder adds the page and the home section
+        }
+
         $opc = require database_path('seeders/content/opc.php');
 
         if (! Page::where('slug', 'one-person-companies')->exists()) {
