@@ -449,3 +449,21 @@ p, .lead, .caption, li { text-wrap: pretty; }
 .highlights > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 6px; }
 .highlights dd { font-size: clamp(19px, min(1.8vw, 3.4vh), 26px); text-wrap: balance; align-self: end; }
 .highlights dt { align-self: start; }
+
+/* Spotlight: text on the left, key figures in a navy panel on the right (home page "On our radar"). */
+.spotlight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.spotlight__text { gap: 20px; max-width: 560px; }
+.spotlight__text .h1 { text-wrap: balance; }
+.spotlight__text .btn-row { margin-top: 8px; }
+.spotlight__panel { position: relative; overflow: hidden; background: var(--navy); color: var(--ivory); border-radius: var(--radius-lg, 16px); padding: clamp(28px, 4vw, 48px); }
+.spotlight__mark { position: absolute; right: -18px; top: -22px; width: 190px; height: auto; color: var(--gold); opacity: .22; pointer-events: none; }
+.spotlight__stats { position: relative; margin: 0; display: grid; }
+.spotlight__stats > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid rgba(246, 242, 234, .16); }
+.spotlight__stats > div:first-child { border-top: 0; padding-top: 0; }
+.spotlight__stats dd { order: -1; margin: 0; font: 600 clamp(30px, min(3vw, 5vh), 40px)/1 var(--font-display); color: var(--gold-light); letter-spacing: -.01em; }
+.spotlight__stats dt { font-size: 15px; line-height: 1.5; color: rgba(246, 242, 234, .82); }
+.spotlight__note { position: relative; margin: 8px 0 0; font-size: 13px; color: rgba(246, 242, 234, .6); }
+@media (max-width: 900px) {
+  .spotlight { grid-template-columns: minmax(0, 1fr); }
+  .spotlight__stats > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}

@@ -214,6 +214,23 @@ class Blocks
                 TextInput::make('success')->label('Message after sending')->default('Thank you. Your message has reached us and we will be in touch soon.'),
             ]),
 
+            Block::make('spotlight')->label('Spotlight with key figures')->icon('heroicon-o-light-bulb')->schema([
+                ...static::heading(),
+                Textarea::make('body')->rows(4),
+                Repeater::make('stats')->label('Key figures (shown in a navy panel)')->schema([
+                    TextInput::make('figure')->required()->maxLength(20),
+                    TextInput::make('label')->required()->maxLength(120),
+                ])->columns(2)->maxItems(4),
+                TextInput::make('note')->label('Small note under the figures (e.g. sources)'),
+                Grid::make(2)->schema([
+                    TextInput::make('primary_label')->label('Main button text'),
+                    TextInput::make('primary_url')->label('Main button URL'),
+                    TextInput::make('secondary_label')->label('Second button text'),
+                    TextInput::make('secondary_url')->label('Second button URL'),
+                ]),
+                Select::make('background')->options(['light' => 'Ivory', 'raised' => 'White'])->default('raised')->native(false),
+            ]),
+
             Block::make('cta')->label('Call to action (navy band)')->icon('heroicon-o-megaphone')->schema([
                 TextInput::make('title')->required(),
                 Textarea::make('text')->rows(2),

@@ -30,6 +30,8 @@ class Site
                 'instagram' => $s['instagram'] ?? '',
                 'nav' => Page::where('is_published', true)->where('show_in_nav', true)->orderBy('nav_order')->get(['title', 'slug'])
                     ->map(fn ($p) => ['label' => $p->title, 'url' => url($p->slug), 'slug' => $p->slug])->all(),
+                'footer_pages' => Page::where('is_published', true)->where('show_in_nav', false)->where('show_in_footer', true)->orderBy('nav_order')->get(['title', 'slug'])
+                    ->map(fn ($p) => ['label' => $p->title, 'url' => url($p->slug), 'slug' => $p->slug])->all(),
                 'companies' => Company::published()->get(['name', 'slug', 'sector'])->reject(fn ($c) => $c->isPlaceholder())
                     ->map(fn ($c) => ['name' => $c->name, 'url' => route('portfolio.show', $c->slug)])->values()->all(),
                 'settings' => $s,

@@ -9,7 +9,7 @@ class Page extends Model
 {
     protected $guarded = [];
 
-    protected $casts = ['blocks' => 'array', 'is_published' => 'boolean', 'show_in_nav' => 'boolean', 'noindex' => 'boolean'];
+    protected $casts = ['blocks' => 'array', 'is_published' => 'boolean', 'show_in_nav' => 'boolean', 'show_in_footer' => 'boolean', 'noindex' => 'boolean'];
 
     protected static function booted(): void
     {

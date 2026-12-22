@@ -24,9 +24,10 @@ class PageForm
                     TextInput::make('slug')->label('Web address')->prefix(url('/').'/')->required()->unique(ignoreRecord: true)
                         ->helperText('Use "home" for the home page.')->alphaDash(),
                 ]),
-                Grid::make(3)->schema([
+                Grid::make(4)->schema([
                     Toggle::make('is_published')->label('Published')->default(true),
                     Toggle::make('show_in_nav')->label('Show in main menu'),
+                    Toggle::make('show_in_footer')->label('Link in footer only')->helperText('For pages outside the main menu'),
                     TextInput::make('nav_order')->label('Menu order')->numeric()->default(0),
                 ]),
             ]),

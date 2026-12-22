@@ -117,6 +117,7 @@ class DatabaseSeeder extends Seeder
         $about = require database_path('seeders/content/about.php');
         $approach = require database_path('seeders/content/approach.php');
         $sus = require database_path('seeders/content/sustainability.php');
+        $opc = require database_path('seeders/content/opc.php');
 
         $pages = [
             ['home', 'Home', 0, false, 'Growth capital for Indonesia\'s next economy', [
@@ -130,6 +131,7 @@ class DatabaseSeeder extends Seeder
                     'Good governance at every company, from the first board meeting.',
                     'The green economy as an explicit investment theme.',
                 ]), 'image' => 'images/photos/team-laptop.jpg', 'image_alt' => 'A team working together around one laptop', 'ratio' => '4 / 5', 'image_side' => 'left', 'background' => 'light', 'link_label' => 'Our commitments', 'link_url' => '/sustainability']),
+                $opc['home'],
                 self::b('insights_grid', ['eyebrow' => 'Insights', 'title' => 'How we see what comes next.', 'limit' => 3]),
                 self::b('cta', $home['cta'] + ['button_label' => 'Start a conversation', 'button_url' => '/contact']),
             ]],
@@ -169,6 +171,7 @@ class DatabaseSeeder extends Seeder
                 self::b('page_header', ['eyebrow' => 'Contact', 'title' => 'Let\'s talk.', 'lead' => 'Founders, co-investors, partners and journalists: tell us a little about yourself and we will reply within a few working days.']),
                 self::b('contact_form', ['image' => 'images/photos/jakarta-skyline.jpg', 'success' => 'Thank you. Your message has reached us and we will be in touch soon.']),
             ]],
+            ['one-person-companies', $opc['title'], 10, false, $opc['seo_title'], $opc['blocks']],
             ['privacy-policy', 'Privacy Policy', 90, false, 'How Giwandra Capital collects and protects personal data', [
                 self::b('page_header', ['eyebrow' => 'Legal', 'title' => 'Privacy Policy', 'lead' => 'How PT Giwandra Capital International collects, uses and protects your personal data. Last updated: '.now()->format('j F Y').'.']),
                 self::b('rich_text', ['width' => 'narrow', 'content' => file_get_contents(database_path('seeders/content/privacy-policy.html'))]),
@@ -185,7 +188,9 @@ class DatabaseSeeder extends Seeder
                 'title' => $title,
                 'nav_order' => $order,
                 'show_in_nav' => $nav,
+                'show_in_footer' => $slug === 'one-person-companies',
                 'seo_title' => $seoTitle,
+                'seo_description' => $slug === 'one-person-companies' ? $opc['seo_description'] : null,
                 'blocks' => $blocks,
             ]);
         }
